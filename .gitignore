@@ -1,0 +1,7 @@
+.venv/
+.models/
+__pycache__/
+graphify-out/
+.graphify/
+.checks/
+node_modules/

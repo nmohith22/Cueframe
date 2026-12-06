@@ -1,0 +1,9 @@
+{
+  "manifest_version": 3,
+  "name": "Cueframe",
+  "version": "1.0.0",
+  "description": "Generate and translate subtitles for the selected video using your local Cueframe player.",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_title": "Subtitle this video with Cueframe" },
+  "background": { "service_worker": "action.js" }
+}

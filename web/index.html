@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#161a19" />
+    <title>Cueframe · Subtitle player</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/player.css" />
+    <script type="module" src="/player.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="wordmark" href="/" aria-label="Cueframe home"
+          ><i class="mark" aria-hidden="true"></i>Cueframe</a
+        >
+        <button id="integrations" class="quiet">Browser tools <span aria-hidden="true">↗</span></button>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1>Subtitle player</h1>
+          <p id="context">Open a video to generate subtitles on this device.</p>
+        </div>
+        <button id="open" class="primary"><span aria-hidden="true">＋</span> Open video</button>
+        <input id="media" type="file" accept="video/*,audio/*,.mkv,.mov,.m4v" hidden />
+      </div>
+      <div class="desk">
+        <section class="screen" aria-label="Video player">
+          <div class="stage">
+            <video id="video" playsinline preload="metadata" poster="/leader.jpg"></video>
+            <button id="demo" class="preview"><span aria-hidden="true">▶</span> Try the timing clip</button>
+          </div>
+          <div class="reel">
+            <div class="title">
+              <span class="lamp" aria-hidden="true"></span><strong id="filename">Timing clip</strong>
+            </div>
+            <output id="clock">00:00 / 00:10</output>
+          </div>
+        </section>
+        <section class="panel" aria-labelledby="sub-heading">
+          <h2 id="sub-heading">Subtitles</h2>
+          <div class="languages">
+            <label for="source">Spoken language</label
+            ><select id="source">
+              <option value="auto">Auto-detect</option>
+            </select>
+            <label for="target">Subtitle language</label
+            ><select id="target"></select>
+          </div>
+          <button id="generate" class="generate" disabled>Generate subtitles</button>
+          <button id="cancel" class="quiet" hidden>Cancel generation</button>
+          <p id="status" role="status">Waiting for a video.</p>
+          <progress id="progress" aria-label="Generation progress" max="1" hidden></progress>
+          <div class="sync">
+            <h3>Timing adjustment</h3>
+            <div class="stepper">
+              <button id="earlier" aria-label="Show subtitles 100 milliseconds earlier" disabled>−</button
+              ><output id="offset" aria-live="polite">0.0 s</output>
+              <button id="later" aria-label="Show subtitles 100 milliseconds later" disabled>+</button>
+            </div>
+          </div>
+          <button id="apply" class="generate" hidden>Apply to page video</button>
+        </section>
+      </div>
+      <section class="sheet" aria-labelledby="sheet-heading">
+        <div class="sheet-head">
+          <h2 id="sheet-heading">Cue sheet</h2>
+          <div class="actions">
+            <button id="find" class="quiet">Find subtitles</button
+            ><button id="import" class="quiet">Import</button>
+            <button id="export" class="quiet" disabled>Export SRT <span aria-hidden="true">↓</span></button>
+          </div>
+          <input id="subtitle" type="file" accept=".srt,.vtt,text/vtt" hidden />
+        </div>
+        <p id="empty">Generated or imported subtitles will appear here.</p>
+        <ol id="cues" aria-label="Subtitle cues"></ol>
+      </section>
+    </main>
+    <dialog id="tools">
+      <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+      <h2>Browser tools</h2>
+      <p>Keep Cueframe running while you subtitle a video on another site.</p>
+      <h3>Google Chrome</h3>
+      <p>
+        Open <code>chrome://extensions</code>, turn on Developer mode, then choose <b>Load unpacked</b> and
+        select the <code>Cueframe/browser</code> folder. Click Cueframe in the toolbar on a video page.
+      </p>
+      <h3>Tampermonkey</h3>
+      <p>
+        Install the userscript and choose <b>Subtitle this video</b> from Tampermonkey’s menu on the video
+        page.
+      </p>
+      <a class="action-link" href="/cueframe.user.js">Install userscript ↗</a>
+    </dialog>
+    <dialog id="search">
+      <form method="dialog"><button class="close" aria-label="Close">×</button></form>
+      <h2>Find subtitles</h2>
+      <p>
+        Look for an existing track on OpenSubtitles. Match the release to your video, then import its SRT or
+        VTT file.
+      </p>
+      <form id="lookup">
+        <label for="query">Movie or episode title</label><input id="query" required maxlength="240" /><button
+          class="generate"
+        >
+          Search OpenSubtitles
+        </button>
+      </form>
+      <label id="suggest-label" hidden
+        ><input type="checkbox" id="suggest" /> Automatically search by video title when opening a file</label
+      >
+      <p id="matches" role="status"></p>
+      <ul id="links"></ul>
+    </dialog>
+  </body>
+</html>
